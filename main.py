@@ -33,6 +33,11 @@ def main() -> int:
     with open(path, "w", encoding="utf-8") as f:
         f.write(SENTENCE)
     os.chmod(path, 0o644)
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != SENTENCE or not MIN_CHARS <= len(written) <= MAX_CHARS:
+        print("error: written entry failed verification", file=sys.stderr)
+        return 1
     print(f"wrote {length} chars to {path}")
     return 0
 
